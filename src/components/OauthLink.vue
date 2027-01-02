@@ -3,22 +3,19 @@
     :data-cy="`${provider}Link`"
     :title="title"
     prepend-icon="mdi-link"
-    :disabled="hasDiscord"
+    :disabled="hasOauth"
     @click="handleClick"
   />
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { computed } from 'vue';
 import { useAuthStore } from '@/stores/auth';
 import { useI18n } from 'vue-i18n';
 
-const props = defineProps({
-  provider: {
-    type: String,
-    required: true
-  }
-});
+const props = defineProps<{
+  provider: 'discord' | 'google';
+}>();
 
 const { t } = useI18n();
 const authStore = useAuthStore();
